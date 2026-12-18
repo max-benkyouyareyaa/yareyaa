@@ -308,7 +308,171 @@
       }
     ];
 
-    const PROBLEMS_EXTRA = [];
+    const PROBLEMS_EXTRA = [
+      {
+        id: 'I-0013', subject: '数学Ⅰ', unit: '2次関数・解の配置', format: '私大・記述', level: '標準',
+        tags: ['最大最小', '文字係数'], isProof: false,
+        question: '関数 $f(x) = -x^2 + 2ax - a^2 + 4a$ の $1 \\le x \\le 3$ における最大値 $M(a)$ を求めよ。',
+        hint: '上に凸の放物線なので、頂点 $x=a$ が区間 $[1,3]$ に入るかで場合分けする。',
+        solution: '$f(x)=-(x-a)^2+4a$。頂点 $(a, 4a)$。<br>① $a < 1$ のとき $x=1$ で最大値 $f(1)=-a^2+6a-1$。<br>② $1 \\le a \\le 3$ のとき $x=a$ で最大値 $f(a)=4a$。<br>③ $a > 3$ のとき $x=3$ で最大値 $f(3)=-a^2+10a-9$。',
+        answer: '$a<1$: $-a^2+6a-1$、$1\\le a\\le 3$: $4a$、$a>3$: $-a^2+10a-9$'
+      },
+      {
+        id: 'I-0014', subject: '数学Ⅰ', unit: '2次関数・解の配置', format: '共テ型', level: '標準',
+        tags: ['解の配置', '正負の解'], isProof: false,
+        question: '2次方程式 $x^2 + (a-2)x - a + 5 = 0$ が正の解と負の解を1つずつもつ定数 $a$ の範囲を求めよ。',
+        hint: '$f(x)=x^2+(a-2)x-a+5$ とすると、$f(0)<0$ だけで十分か確認する。',
+        solution: '$f(0) = -a+5 < 0 \\implies a > 5$。このとき $f(x)$ は下に凸で $f(0)<0$ なので、判別式 $D$ を調べなくても $x<0$ と $x>0$ に必ず1つずつ実数解をもつ。',
+        answer: '$a > 5$'
+      },
+      {
+        id: 'I-0015', subject: '数学Ⅰ', unit: '2次関数・解の配置', format: '私大・記述', level: '発展',
+        tags: ['解の配置', '重解除外'], isProof: false,
+        question: '2次方程式 $x^2 - 2(k-1)x + k^2 - 3k = 0$ の2つの実数解がともに $0$ より大きく $4$ より小さくなる $k$ の範囲を求めよ。',
+        hint: '(i) $D \\ge 0$、(ii) $0 < \\text{軸} < 4$、(iii) $f(0)>0,\\; f(4)>0$ をすべて満たす。',
+        solution: '$f(x)=x^2-2(k-1)x+k^2-3k$。<br>(i) $D/4 = (k-1)^2-(k^2-3k) = k+1 \\ge 0 \\implies k \\ge -1$。<br>(ii) 軸 $x=k-1$ より $0 < k-1 < 4 \\implies 1 < k < 5$。<br>(iii) $f(0)=k^2-3k>0 \\implies k<0,\\; 3<k$。$f(4)=k^2-11k+24>0 \\implies k<3,\\; 8<k$。<br>(ii) と (iii) を同時に満たす $k$ は存在しないので解なし。',
+        answer: '解なし'
+      },
+      {
+        id: 'I-0016', subject: '数学Ⅰ', unit: '2次関数・解の配置', format: '共テ型', level: '基本',
+        tags: ['2次不等式', '常に成り立つ'], isProof: false,
+        question: 'すべての実数 $x$ に対して不等式 $x^2 + 2kx + 4k - 3 > 0$ が成り立つ定数 $k$ の範囲を求めよ。',
+        hint: '下に凸の放物線が常に $x$ 軸より上にある条件は $D < 0$。',
+        solution: '$D/4 = k^2 - (4k - 3) = k^2 - 4k + 3 = (k-1)(k-3) < 0$。よって $1 < k < 3$。',
+        answer: '$1 < k < 3$'
+      },
+      {
+        id: 'I-0017', subject: '数学Ⅰ', unit: '命題と論証', format: '証明・論証', level: '標準',
+        tags: ['背理法', '有理数'], isProof: true,
+        question: '$\\sqrt{3}$ が無理数であることを証明せよ。',
+        hint: '$\\sqrt{3}=\\frac{m}{n}$（互いに素な自然数 $m,n$）と仮定し、$m^2=3n^2$ から $m,n$ がともに $3$ の倍数であることを導く。',
+        solution: '$\\sqrt{3}$ が有理数と仮定すると、互いに素な自然数 $m,n$ で $\\sqrt{3}=\\frac{m}{n}$ と表せる。$m^2=3n^2$ より $m^2$ は $3$ の倍数なので $m=3k$（$k$ は自然数）。代入すると $9k^2=3n^2 \\implies n^2=3k^2$ となり $n$ も $3$ の倍数。これは互いに素に矛盾。よって $\\sqrt{3}$ は無理数。$\\square$',
+        answer: '証明完了'
+      },
+      {
+        id: 'I-0018', subject: '数学Ⅰ', unit: '命題と論証', format: '共テ型', level: '標準',
+        tags: ['必要十分条件', '同値'], isProof: false,
+        question: '実数 $x, y$ について、条件 $p: x+y=0$ は条件 $q: x^2-y^2=0$ であるための何条件か。',
+        hint: '$x^2-y^2=(x+y)(x-y)$ と因数分解して包含関係を調べる。',
+        solution: '$p \\implies q$ は $(x+y)(x-y)=0$ となるので真。$q \\implies p$ は $x=1, y=1$ で偽。よって十分条件であるが必要条件ではない。',
+        answer: '十分条件であるが必要条件ではない'
+      },
+      {
+        id: 'I-0019', subject: '数学Ⅰ', unit: '命題と論証', format: '証明・論証', level: '標準',
+        tags: ['対偶', '平方数'], isProof: true,
+        question: '自然数 $n$ について、「$n^2$ が偶数ならば $n$ は偶数である」ことを対偶法で証明せよ。',
+        hint: '対偶「$n$ が奇数ならば $n^2$ は奇数である」を示す。',
+        solution: '対偶「$n$ が奇数 $\\Rightarrow$ $n^2$ が奇数」を示す。$n=2k-1$（$k$ は自然数）とすると $n^2=4k^2-4k+1=2(2k^2-2k)+1$ となり奇数。対偶が真なので元の命題も真。$\\square$',
+        answer: '証明完了'
+      },
+      {
+        id: 'I-0020', subject: '数学Ⅰ', unit: '命題と論証', format: '私大・記述', level: '発展',
+        tags: ['存在命題', '2次関数'], isProof: false,
+        question: '命題「ある実数 $x$ に対して $x^2 - 2ax + 3a - 2 \\le 0$ が成り立つ」が真となる $a$ の範囲を求めよ。',
+        hint: '「ある $x$ で $\\le 0$」は、最小値 $\\le 0$ すなわち $D \\ge 0$ と同値。',
+        solution: '$f(x)=x^2-2ax+3a-2$ が $x$ 軸と共有点をもつ（または接する）条件は $D/4 = a^2-3a+2 = (a-1)(a-2) \\ge 0$。よって $a \\le 1,\\; a \\ge 2$。',
+        answer: '$a \\le 1,\\; a \\ge 2$'
+      },
+      {
+        id: 'I-0021', subject: '数学Ⅰ', unit: '三角比・図形計量', format: '共テ型', level: '基本',
+        tags: ['鈍角', '相互関係'], isProof: false,
+        question: '$\\cos\\theta = -\\frac{1}{3}$ のとき、$\\sin\\theta$ と $\\tan\\theta$ の値を求めよ（$0^\\circ \\le \\theta \\le 180^\\circ$）。',
+        hint: '$\\sin\\theta \\ge 0$ に注意して $\\sin^2\\theta = 1-\\cos^2\\theta$ を計算する。',
+        solution: '$\\sin^2\\theta = 1 - \\frac{1}{9} = \\frac{8}{9}$。$0^\\circ \\le \\theta \\le 180^\\circ$ では $\\sin\\theta \\ge 0$ なので $\\sin\\theta = \\frac{2\\sqrt{2}}{3}$。$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = -2\\sqrt{2}$。',
+        answer: '$\\sin\\theta = \\frac{2\\sqrt{2}}{3},\\; \\tan\\theta = -2\\sqrt{2}$'
+      },
+      {
+        id: 'I-0022', subject: '数学Ⅰ', unit: '三角比・図形計量', format: '私大・記述', level: '標準',
+        tags: ['三角比の式', '対称式'], isProof: false,
+        question: '$\\sin\\theta + \\cos\\theta = \\frac{1}{2}$ のとき、$\\sin\\theta\\cos\\theta$ と $\\sin^3\\theta + \\cos^3\\theta$ の値を求めよ。',
+        hint: '両辺を2乗して $\\sin^2\\theta+\\cos^2\\theta=1$ を代入する。',
+        solution: '$(\\sin\\theta+\\cos\\theta)^2 = 1 + 2\\sin\\theta\\cos\\theta = \\frac{1}{4} \\implies \\sin\\theta\\cos\\theta = -\\frac{3}{8}$。<br>$\\sin^3\\theta+\\cos^3\\theta = (\\sin\\theta+\\cos\\theta)^3 - 3\\sin\\theta\\cos\\theta(\\sin\\theta+\\cos\\theta) = \\frac{1}{8} - 3\\left(-\\frac{3}{8}\\right)\\frac{1}{2} = \\frac{11}{16}$。',
+        answer: '$\\sin\\theta\\cos\\theta = -\\frac{3}{8},\\; \\sin^3\\theta+\\cos^3\\theta = \\frac{11}{16}$'
+      },
+      {
+        id: 'I-0023', subject: '数学Ⅰ', unit: '三角比・図形計量', format: '共テ型', level: '標準',
+        tags: ['正弦定理', '外接円'], isProof: false,
+        question: '$\\triangle ABC$ において $A = 60^\\circ,\\; a = 2\\sqrt{3}$ のとき、外接円の半径 $R$ を求めよ。',
+        hint: '正弦定理 $\\frac{a}{\\sin A} = 2R$ を使う。',
+        solution: '$2R = \\frac{2\\sqrt{3}}{\\sin 60^\\circ} = \\frac{2\\sqrt{3}}{\\frac{\\sqrt{3}}{2}} = 4$ より $R = 2$。',
+        answer: '$R = 2$'
+      },
+      {
+        id: 'I-0024', subject: '数学Ⅰ', unit: '三角比・図形計量', format: '私大・記述', level: '標準',
+        tags: ['余弦定理', '最大角'], isProof: false,
+        question: '3辺の長さが $3, 5, 7$ の三角形において、最大の角の大きさと面積を求めよ。',
+        hint: '最大の辺 $7$ の対角が最大角。余弦定理で $\\cos$ を求める。',
+        solution: '$\\cos\\theta = \\frac{3^2+5^2-7^2}{2\\cdot 3\\cdot 5} = \\frac{9+25-49}{30} = -\\frac{1}{2}$。$0^\\circ<\\theta<180^\\circ$ より $\\theta=120^\\circ$。<br>面積 $S = \\frac{1}{2}\\cdot 3\\cdot 5\\cdot \\sin 120^\\circ = \\frac{15\\sqrt{3}}{4}$。',
+        answer: '$120^\\circ$、面積 $\\frac{15\\sqrt{3}}{4}$'
+      },
+      {
+        id: 'I-0025', subject: '数学Ⅰ', unit: '三角比・図形計量', format: '私大・記述', level: '発展',
+        tags: ['角の二等分線', '面積比'], isProof: false,
+        question: '$\\triangle ABC$ において $AB=6,\\; AC=4,\\; \\angle A=120^\\circ$ とする。$\\angle A$ の二等分線と辺 $BC$ の交点を $D$ とするとき、線分 $AD$ の長さを求めよ。',
+        hint: '面積の等式 $\\triangle ABD + \\triangle ACD = \\triangle ABC$ を立てる。',
+        solution: '$AD = x$ とおくと、$\\frac{1}{2}\\cdot 6 x \\sin 60^\\circ + \\frac{1}{2}\\cdot 4 x \\sin 60^\\circ = \\frac{1}{2}\\cdot 6\\cdot 4 \\sin 120^\\circ$。$\\sin 60^\\circ = \\sin 120^\\circ > 0$ で割ると $10x = 24 \\implies x = \\frac{12}{5}$。',
+        answer: '$\\frac{12}{5}$'
+      },
+      {
+        id: 'I-0026', subject: '数学Ⅰ', unit: '三角比・図形計量', format: '共テ型', level: '標準',
+        tags: ['内接円', '面積'], isProof: false,
+        question: '$AB=5,\\; BC=7,\\; CA=8$ の $\\triangle ABC$ に内接する円の半径 $r$ を求めよ。',
+        hint: '$I-0012$ の面積 $S=10\\sqrt{3}$ と $S=\\frac{r}{2}(a+b+c)$ を結びつける。',
+        solution: '周長は $5+7+8=20$。$S = \\frac{r}{2}\\cdot 20 = 10r$。$S=10\\sqrt{3}$ なので $r = \\sqrt{3}$。',
+        answer: '$\\sqrt{3}$'
+      },
+      {
+        id: 'I-0027', subject: '数学Ⅰ', unit: '1次不等式・絶対値', format: '共テ型', level: '基本',
+        tags: ['絶対値', '方程式'], isProof: false,
+        question: '方程式 $|2x - 3| = 5$ を解け。',
+        hint: '$2x-3 = \\pm 5$ として解く。',
+        solution: '$2x-3=5 \\implies x=4$、$2x-3=-5 \\implies x=-1$。',
+        answer: '$x = -1, 4$'
+      },
+      {
+        id: 'I-0028', subject: '数学Ⅰ', unit: '1次不等式・絶対値', format: '私大・記述', level: '標準',
+        tags: ['絶対値', '不等式'], isProof: false,
+        question: '不等式 $|x + 1| > 2x - 3$ を解け。',
+        hint: '$x < -1$ と $x \\ge -1$ に分けて絶対値を外す。',
+        solution: '① $x < -1$：$-(x+1) > 2x-3 \\implies 3x < 2 \\implies x < \\frac{2}{3}$。よって $x < -1$。<br>② $x \\ge -1$：$x+1 > 2x-3 \\implies x < 4$。よって $-1 \\le x < 4$。<br>合わせて $x < 4$。',
+        answer: '$x < 4$'
+      },
+      {
+        id: 'I-0029', subject: '数学Ⅰ', unit: '1次不等式・絶対値', format: '私大・記述', level: '発展',
+        tags: ['絶対値', 'グラフ'], isProof: false,
+        question: '方程式 $|x - 1| + 2|x + 2| = a$ が異なる2つの実数解をもつ定数 $a$ の範囲を求めよ。',
+        hint: '$x < -2$、$-2 \\le x < 1$、$x \\ge 1$ での折れ線の傾きを調べる。',
+        solution: '$g(x)=|x-1|+2|x+2|$ とおく。<br>・$x < -2$：$g(x)=-3x-3$（減少、$g(-2)=3$）<br>・$-2 \\le x < 1$：$g(x)=x+5$（増加、$g(1)=6$）<br>・$x \\ge 1$：$g(x)=3x+3$（増加）<br>よって $g(x)$ の最小値は $g(-2)=3$。$y=a$ と異なる2点で交わるのは $3 < a \\le 6$。',
+        answer: '$3 < a \\le 6$'
+      },
+      {
+        id: 'I-0030', subject: '数学Ⅰ', unit: 'データの分析', format: '共テ型', level: '基本',
+        tags: ['平均', '分散'], isProof: false,
+        question: '5個のデータ $2, 4, 6, 8, 10$ の平均値 $\\bar{x}$ と分散 $s^2$ を求めよ。',
+        hint: '分散は「(2乗の平均) − (平均の2乗)」で計算すると速い。',
+        solution: '$\\bar{x} = \\frac{2+4+6+8+10}{5} = 6$。偏差は $-4, -2, 0, 2, 4$ なので $s^2 = \\frac{16+4+0+4+16}{5} = 8$。',
+        answer: '$\\bar{x} = 6,\\; s^2 = 8$'
+      },
+      {
+        id: 'I-0031', subject: '数学Ⅰ', unit: 'データの分析', format: '共テ型', level: '標準',
+        tags: ['変量変換', '相関係数'], isProof: false,
+        question: '変量 $x$ の分散が $4$ のとき、$u = -3x + 5$ の分散と標準偏差を求めよ。',
+        hint: '分散は定数倍の2乗倍、標準偏差はその絶対値倍。',
+        solution: '$s_u^2 = (-3)^2 s_x^2 = 9 \\times 4 = 36$。標準偏差は $s_u = \\sqrt{36} = 6$。',
+        answer: '分散 $36$、標準偏差 $6$'
+      },
+      {
+        id: 'I-0032', subject: '数学Ⅰ', unit: 'データの分析', format: '私大・記述', level: '標準',
+        tags: ['共分散', '相関係数'], isProof: false,
+        question: '2つの変量 $x, y$ について、$s_x = 4,\\; s_y = 5$、相関係数 $r = 0.6$ のとき、共分散 $s_{xy}$ を求めよ。',
+        hint: '$r = \\frac{s_{xy}}{s_x s_y}$ の関係を使う。',
+        solution: '$s_{xy} = r s_x s_y = 0.6 \\times 4 \\times 5 = 12$。',
+        answer: '$12$'
+      }
+    ];
+
+### 確認方法
+デプロイ後に公開ページを開き、右下の件数が **32件**（`完了: 0 / 32 問`）になっていれば成功。もし「0件」や真っ白になる場合は、312行目の直前に `];` が余っていないかだけ見てね。
     const FORMULAS_EXTRA = [];
 
     function buildUniqueList(primary, extra) {
