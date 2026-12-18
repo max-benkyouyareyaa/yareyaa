@@ -1,1 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yareyaa｜大学受験 数学演習・公式一覧</title>
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --ok: #16a34a;
+      --ok-soft: #f0fdf4;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
 
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #3b82f6);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 10px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input[type="text"], textarea {
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="text"].search-input {
+      flex: 1 1 220px;
+      min-width: 180px;
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: #f8fafc; }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.primary:hover { background: var(--primary-hover); }
+    .btn.danger { color: var(--danger); border-color: #fecaca; background: var(--danger-soft); }
+    .btn.active-toggle { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+
+    .card-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .card.highlight {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .pill.sub { background: #e0f2fe; color: #0369a1; }
+    .pill.lvl-basic { background: var(--ok-soft); color: var(--ok); }
+    .pill.lvl-std { background: var(--primary-soft); color: var(--primary); }
+    .pill.lvl-hard { background: var(--danger-soft); color: var(--danger); }
+    .pill.proof { background: #f3e8ff; color: #7e22ce; }
+
+    .math-block {
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .problem-text {
+      font-size: 1rem;
+      margin: 8px 0 12px;
+    }
+
+    details.fold {
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafcff;
+      overflow: hidden;
+    }
+
+    details.fold > summary {
+      cursor: pointer;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f8fafc;
+      user-select: none;
+    }
+
+    details.fold > .fold-body {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .status-btn {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .status-btn.s-done.active { background: var(--ok-soft); color: var(--ok); border-color: #86efac; }
+    .status-btn.s-review.active { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+    .status-btn.s-todo.active { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+
+    .memo-box {
+      width: 100%;
+      margin-top: 8px;
+      min-height: 54px;
+      resize: vertical;
+      font-size: 0.88rem;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0 36px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+
+    /* 印刷・見開き向けスタイル */
+    @media print {
+      header, .controls, .pagination, .no-print, .status-row, .memo-box {
+        display: none !important;
+      }
+      body { background: #fff; }
+      .container { max-width: 100%; padding: 0; }
+      .card {
+        box-shadow: none;
+        border: 1px solid #999;
+        break-inside: avoid;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>yareyaa 数学演習</h1>
+        <span class="badge">入試・論証特化</span>
+      </div>
+      <div class="mode-tabs" role="tablist">
+        <button class="tab-btn active" id="tab-problems" type="button">演習問題</button>
+        <button class="tab-btn" id="tab-formulas" type="button">公式一覧</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 達成率バー -->
+    <section class="progress-card" aria-label="学習進捗">
+      <div class="progress-top">
+        <div>
+          <strong id="progress-text">完了: 0 / 0 問 (0%)</strong>
+          <span id="review-count" style="color: var(--warn); margin-left: 10px; font-weight: 600;">要復習: 0問</span>
+        </div>
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn" id="btn-export" type="button">バックアップ保存</button>
+          <button class="btn" id="btn-import" type="button">読み込み</button>
+          <input type="file" id="import-file" accept=".json" class="hidden" />
+          <button class="btn" id="btn-print" type="button">印刷表示</button>
+          <button class="btn danger" id="btn-reset" type="button">進捗リセット</button>
+        </div>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" id="bar-fill"></div>
+      </div>
+    </section>
+
+    <!-- フィルター＆操作パネル -->
+    <section class="controls no-print" aria-label="絞り込みと操作">
+      <div class="control-row">
+        <select id="filter-subject" aria-label="科目">
+          <option value="ALL">全科目（Ⅰ・A・Ⅱ・B・Ⅲ・C）</option>
+          <option value="数学Ⅰ">数学Ⅰ</option>
+          <option value="数学A">数学A</option>
+          <option value="数学Ⅱ">数学Ⅱ</option>
+          <option value="数学B">数学B</option>
+          <option value="数学Ⅲ">数学Ⅲ</option>
+          <option value="数学C">数学C</option>
+        </select>
+        <select id="filter-unit" aria-label="単元・テーマ">
+          <option value="ALL">全単元・テーマ</option>
+        </select>
+        <select id="filter-level" class="problem-only" aria-label="難易度">
+          <option value="ALL">全レベル</option>
+          <option value="基本">基本</option>
+          <option value="標準">標準</option>
+          <option value="発展">発展</option>
+        </select>
+        <select id="filter-status" class="problem-only" aria-label="学習状況">
+          <option value="ALL">全ステータス</option>
+          <option value="todo">未着手</option>
+          <option value="review">要復習</option>
+          <option value="done">完了</option>
+        </select>
+        <input type="text" id="search-input" class="search-input" placeholder="キーワード検索（例：帰納法、整数、部分積分、軌跡）" />
+      </div>
+      <div class="control-row problem-only">
+        <button class="btn" id="btn-review-only" type="button">要復習だけ表示</button>
+        <button class="btn" id="btn-proof-only" type="button">証明・論証のみ</button>
+        <button class="btn" id="btn-shuffle" type="button">シャッフル</button>
+        <button class="btn" id="btn-open-all" type="button">解説をすべて開く</button>
+        <button class="btn" id="btn-close-all" type="button">解説をすべて閉じる</button>
+        <span style="margin-left:auto; font-size:0.85rem; color:var(--muted);" id="hit-count">0件</span>
+      </div>
+    </section>
+
+    <!-- 演習問題リスト -->
+    <section id="section-problems">
+      <div class="card-list" id="problem-list"></div>
+      <div class="pagination no-print" id="pagination">
+        <button class="btn" id="prev-page" type="button">← 前へ</button>
+        <span id="page-info" style="font-weight:700; font-size:0.9rem;">1 / 1</span>
+        <button class="btn" id="next-page" type="button">次へ →</button>
+      </div>
+    </section>
+
+    <!-- 公式一覧 -->
+    <section id="section-formulas" class="hidden">
+      <div class="formula-grid" id="formula-list"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // データ定義（今後ここへ科目・単元ごとに問題と公式を追加して拡張する）
+    // =========================================================================
+    const STORAGE_KEY = 'yareyaa_math_app_v1';
+    const PAGE_SIZE = 10;
+
+    const FORMULAS = [
+      {
+        id: 'F-1-01',
+        subject: '数学Ⅰ',
+        unit: '2次関数・最大最小',
+        title: '軸と定義域の位置関係による最大・最小',
+        formula: '$$y = a(x-p)^2 + q \\quad (m \\le x \\le M)$$',
+        note: '上に凸/下に凸と、軸 $x=p$ が定義域の「左・中・右」および「中央 $\\frac{m+M}{2}$ より左か右か」で必ず場合分けする。'
+      },
+      {
+        id: 'F-A-01',
+        subject: '数学A',
+        unit: '数学と人間の活動（整数・論証）',
+        title: 'ユークリッドの互除法と1次不定方程式',
+        formula: '$$a = bq + r \\implies \\gcd(a, b) = \\gcd(b, r)$$',
+        note: '$ax + by = c$ は特殊解を1つ見つけて差をとる。$a, b$ が互いに素なら $x = x_0 + bk, \\; y = y_0 - ak$。'
+      },
+      {
+        id: 'F-A-02',
+        subject: '数学A',
+        unit: '数学と人間の活動（整数・論証）',
+        title: '合同式の基本性質',
+        formula: '$$a \\equiv b, \\; c \\equiv d \\pmod{m} \\implies a\\pm c \\equiv b\\pm d, \\; ac \\equiv bd, \\; a^n \\equiv b^n$$',
+        note: '除法 $ac \\equiv bc \\pmod{m}$ は $c$ と $m$ が互いに素のときのみ $a \\equiv b$ とできる点に注意。'
+      },
+      {
+        id: 'F-2-01',
+        subject: '数学Ⅱ',
+        unit: '図形と方程式（軌跡・領域）',
+        title: '点と直線の距離公式',
+        formula: '$$d = \\frac{|ax_1 + by_1 + c|}{\\sqrt{a^2 + b^2}}$$',
+        note: '直線 $ax+by+c=0$ と点 $(x_1, y_1)$ の距離。円と直線の接条件 $d=r$ でも最頻出。'
+      },
+      {
+        id: 'F-B-01',
+        subject: '数学B',
+        unit: '数列（漸化式・帰納法）',
+        title: '数学的帰納法（定石）',
+        formula: '$$(1)\\; n=1 \\text{ で成立} \\quad (2)\\; n=k \\text{ を仮定し } n=k+1 \\text{ を示す}$$',
+        note: '不等式の証明では「$n=k$ の仮定を使った後に、目標の式との差をとる（引き算）」のが鉄則。'
+      },
+      {
+        id: 'F-3-01',
+        subject: '数学Ⅲ',
+        unit: '積分法（置換・部分積分）',
+        title: '部分積分法',
+        formula: '$$\\int f(x)g\'(x)\\,dx = f(x)g(x) - \\int f\'(x)g(x)\\,dx$$',
+        note: '$f(x)$ に選ぶ優先順位は「対数 $\\log$ → 逆三角 → 多項式 → 指数/三角」と覚えると安定する。'
+      },
+      {
+        id: 'F-C-01',
+        subject: '数学C',
+        unit: '複素数平面',
+        title: 'ド・モアブルの定理と回転',
+        formula: '$$(\\cos\\theta + i\\sin\\theta)^n = \\cos n\\theta + i\\sin n\\theta$$',
+        note: '点 $\\alpha$ を中心に $\\beta$ を $\\theta$ だけ回転した点は $\\alpha + (\\beta - \\alpha)(\\cos\\theta + i\\sin\\theta)$。'
+      }
+    ];
+
+    const PROBLEMS = [
+      {
+        id: 'I-001',
+        subject: '数学Ⅰ',
+        unit: '2次関数・最大最小',
+        level: '標準',
+        tags: ['場合分け', '文字定数'],
+        isProof: false,
+        question: '$a$ を実数の定数とする。関数 $f(x) = x^2 - 2ax + 3$ の $0 \\le x \\le 2$ における最小値を求めよ。',
+        hint: '平方完成して軸 $x=a$ の位置を出し、定義域 $[0, 2]$ との位置関係で3通りに場合分けする。',
+        solution: '$f(x) = (x - a)^2 - a^2 + 3$ より、軸は $x = a$（下に凸）。<br>(i) $a < 0$ のとき：$x=0$ で最小値 $f(0) = 3$<br>(ii) $0 \\le a \\le 2$ のとき：$x=a$ で最小値 $f(a) = -a^2 + 3$<br>(iii) $a > 2$ のとき：$x=2$ で最小値 $f(2) = -4a + 7$',
+        answer: '$a<0$ で $3$、$0\\le a\\le 2$ で $-a^2+3$、$a>2$ で $-4a+7$'
+      },
+      {
+        id: 'A-001',
+        subject: '数学A',
+        unit: '数学と人間の活動（整数・論証）',
+        level: '発展',
+        tags: ['整数', '互いに素', '論証'],
+        isProof: true,
+        question: 'すべての自然数 $n$ について、$2n+1$ と $3n+2$ は互いに素であることを証明せよ。',
+        hint: '最大公約数を $d$ とおき、$n$ を消去する線形結合を作る。',
+        solution: '$2n+1$ と $3n+2$ の最大公約数を $d$ とする。<br>$d$ は $2n+1$ と $3n+2$ をともに割り切るから、$d$ は<br>$$3(2n+1) - 2(3n+2) = 6n+3 - (6n+4) = -1$$<br>も割り切る。$d$ は正の整数なので $d = 1$。<br>したがって、$2n+1$ と $3n+2$ は互いに素である。$\\square$',
+        answer: '証明完了（$d=1$ を示す）'
+      },
+      {
+        id: 'A-002',
+        subject: '数学A',
+        unit: '数学と人間の活動（整数・論証）',
+        level: '標準',
+        tags: ['不定方程式', '互除法'],
+        isProof: false,
+        question: '1次不定方程式 $17x + 11y = 1$ の整数解をすべて求めよ。',
+        hint: 'ユークリッドの互除法で特殊解を1つ見つけ、元の式から引く。',
+        solution: '$17 = 11\\cdot 1 + 6$<br>$11 = 6\\cdot 1 + 5$<br>$6 = 5\\cdot 1 + 1$<br>逆にたどると $1 = 6 - 5 = 6 - (11 - 6) = 2\\cdot 6 - 11 = 2(17 - 11) - 11 = 17\\cdot 2 + 11\\cdot(-3)$。<br>よって $17(x-2) = -11(y+3)$。$17$ と $11$ は互いに素より、整数 $k$ を用いて $x-2 = 11k, \\; y+3 = -17k$。',
+        answer: '$x = 11k + 2, \\; y = -17k - 3$（$k$ は整数）'
+      },
+      {
+        id: 'II-001',
+        subject: '数学Ⅱ',
+        unit: '図形と方程式（軌跡・領域）',
+        level: '標準',
+        tags: ['軌跡', '逆の確認'],
+        isProof: false,
+        question: '2点 $A(-1, 0), \\; B(2, 0)$ からの距離の比が $2:1$ である点 $P(x, y)$ の軌跡を求めよ。',
+        hint: '$AP = 2BP$ を両辺2乗して整理する（アポロニウスの円）。最後に逆の成立にも一言触れる。',
+        solution: '$AP^2 = 4BP^2$ より<br>$(x+1)^2 + y^2 = 4\\{(x-2)^2 + y^2\\}$<br>$x^2+2x+1+y^2 = 4x^2-16x+16+4y^2$<br>$3x^2 - 18x + 3y^2 + 15 = 0 \\implies x^2 - 6x + y^2 + 5 = 0$<br>$(x-3)^2 + y^2 = 4$。<br>逆に、この円上のすべての点は条件 $AP:BP=2:1$ を満たす。',
+        answer: '中心 $(3, 0)$、半径 $2$ の円'
+      },
+      {
+        id: 'B-001',
+        subject: '数学B',
+        unit: '数列（漸化式・帰納法）',
+        level: '発展',
+        tags: ['数学的帰納法', '不等式'],
+        isProof: true,
+        question: '$n \\ge 5$ のとき、$2^n > n^2$ が成り立つことを数学的帰納法で証明せよ。',
+        hint: '$n=k+1$ で $2^{k+1} = 2\\cdot 2^k > 2k^2$ を作ったあと、$2k^2 - (k+1)^2 > 0$ を $k\\ge 5$ で示す。',
+        solution: '(1) $n=5$ のとき、左辺 $= 32$、右辺 $= 25$ より成立。<br>(2) $n=k\\; (k\\ge 5)$ で $2^k > k^2$ を仮定すると、<br>$$2^{k+1} = 2\\cdot 2^k > 2k^2$$<br>ここで<br>$$2k^2 - (k+1)^2 = k^2 - 2k - 1 = (k-1)^2 - 2$$<br>$k \\ge 5$ より $(k-1)^2 - 2 \\ge 16 - 2 = 14 > 0$ なので $2k^2 > (k+1)^2$。<br>よって $2^{k+1} > (k+1)^2$ が成り立つ。(1)(2)よりすべての $n \\ge 5$ で成立。$\\square$',
+        answer: '証明完了'
+      },
+      {
+        id: 'III-001',
+        subject: '数学Ⅲ',
+        unit: '積分法（置換・部分積分）',
+        level: '標準',
+        tags: ['部分積分', '定積分'],
+        isProof: false,
+        question: '定積分 $$\\int_0^{\\pi} x \\sin x \\, dx$$ を求めよ。',
+        hint: '$\\sin x = (-\\cos x)\'$ とみて部分積分する。',
+        solution: '$$\\int_0^{\\pi} x(-\\cos x)\'\\,dx = \\Big[-x\\cos x\\Big]_0^{\\pi} + \\int_0^{\\pi} \\cos x\\,dx$$<br>$$= (-\\pi(-1) - 0) + \\Big[\\sin x\\Big]_0^{\\pi} = \\pi + 0 = \\pi$$',
+        answer: '$\\pi$'
+      },
+      {
+        id: 'C-001',
+        subject: '数学C',
+        unit: '複素数平面',
+        level: '発展',
+        tags: ['ド・モアブル', '図形的意味'],
+        isProof: false,
+        question: '複素数 $z = \\frac{1 + \\sqrt{3}i}{2}$ のとき、$z^{12} + \\frac{1}{z^{12}}$ の値を求めよ。',
+        hint: '極形式に直してド・モアブルの定理を使う。',
+        solution: '$z = \\cos\\frac{\\pi}{3} + i\\sin\\frac{\\pi}{3}$ より、ド・モアブルの定理から<br>$$z^{12} = \\cos 4\\pi + i\\sin 4\\pi = 1$$<br>したがって $z^{12} + \\frac{1}{z^{12}} = 1 + 1 = 2$。',
+        answer: '$2$'
+      }
+    ];
+
+    // =========================================================================
+    // 状態管理
+    // =========================================================================
+    const defaultState = {
+      status: {}, // { [id]: 'todo' | 'review' | 'done' }
+      memo: {}    // { [id]: string }
+    };
+
+    let state = loadState();
+    let currentTab = 'problems';
+    let currentPage = 1;
+    let reviewOnly = false;
+    let proofOnly = false;
+    let shuffledOrder = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          status: parsed.status || {},
+          memo: parsed.memo || {}
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgressBar();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function renderMath(target) {
+      if (window.renderMathInElement) {
+        renderMathInElement(target, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // =========================================================================
+    // フィルター＆UI更新
+    // =========================================================================
+    const elSubject = document.getElementById('filter-subject');
+    const elUnit = document.getElementById('filter-unit');
+    const elLevel = document.getElementById('filter-level');
+    const elStatus = document.getElementById('filter-status');
+    const elSearch = document.getElementById('search-input');
+
+    function populateUnits() {
+      const sub = elSubject.value;
+      const source = currentTab === 'problems' ? PROBLEMS : FORMULAS;
+      const units = [...new Set(source.filter(x => sub === 'ALL' || x.subject === sub).map(x => x.unit))];
+      const prev = elUnit.value;
+      elUnit.innerHTML = '<option value="ALL">全単元・テーマ</option>';
+      units.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u;
+        opt.textContent = u;
+        elUnit.appendChild(opt);
+      });
+      if (units.includes(prev)) elUnit.value = prev;
+    }
+
+    function updateProgressBar() {
+      const total = PROBLEMS.length;
+      let done = 0;
+      let review = 0;
+      PROBLEMS.forEach(p => {
+        const s = state.status[p.id] || 'todo';
+        if (s === 'done') done++;
+        if (s === 'review') review++;
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-text').textContent = `完了: ${done} / ${total} 問 (${pct}%)`;
+      document.getElementById('review-count').textContent = `要復習: ${review}問`;
+      document.getElementById('bar-fill').style.width = `${pct}%`;
+    }
+
+    function getFilteredProblems() {
+      const sub = elSubject.value;
+      const unit = elUnit.value;
+      const lvl = elLevel.value;
+      const st = elStatus.value;
+      const q = elSearch.value.trim().toLowerCase();
+
+      let list = PROBLEMS.filter(p => {
+        if (sub !== 'ALL' && p.subject !== sub) return false;
+        if (unit !== 'ALL' && p.unit !== unit) return false;
+        if (lvl !== 'ALL' && p.level !== lvl) return false;
+        const ps = state.status[p.id] || 'todo';
+        if (st !== 'ALL' && ps !== st) return false;
+        if (reviewOnly && ps !== 'review') return false;
+        if (proofOnly && !p.isProof) return false;
+        if (q) {
+          const hay = [p.id, p.subject, p.unit, p.level, p.question, p.hint, p.solution, (p.tags || []).join(' ')].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (shuffledOrder) {
+        const orderMap = new Map(shuffledOrder.map((id, i) => [id, i]));
+        list.sort((a, b) => (orderMap.get(a.id) ?? 9999) - (orderMap.get(b.id) ?? 9999));
+      }
+      return list;
+    }
+
+    function renderProblems() {
+      const container = document.getElementById('problem-list');
+      const list = getFilteredProblems();
+      document.getElementById('hit-count').textContent = `${list.length}件`;
+
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = list.slice(start, start + PAGE_SIZE);
+
+      document.getElementById('page-info').textContent = `${currentPage} / ${totalPages}`;
+      document.getElementById('prev-page').disabled = currentPage <= 1;
+      document.getElementById('next-page').disabled = currentPage >= totalPages;
+
+      if (!pageItems.length) {
+        container.innerHTML = '<div class="empty-state">条件に一致する問題が見つかりませんでした。</div>';
+        return;
+      }
+
+      container.innerHTML = pageItems.map(p => {
+        const st = state.status[p.id] || 'todo';
+        const memo = state.memo[p.id] || '';
+        const lvlClass = p.level === '基本' ? 'lvl-basic' : p.level === '標準' ? 'lvl-std' : 'lvl-hard';
+        const tagsHtml = (p.tags || []).map(t => `<span class="pill">#${t}</span>`).join('');
+        return `
+          <article class="card" id="prob-${p.id}" data-id="${p.id}">
+            <div class="card-head">
+              <div class="meta-badges">
+                <span class="pill">${p.id}</span>
+                <span class="pill sub">${p.subject}</span>
+                <span class="pill">${p.unit}</span>
+                <span class="pill ${lvlClass}">${p.level}</span>
+                ${p.isProof ? '<span class="pill proof">証明・論証</span>' : ''}
+                ${tagsHtml}
+              </div>
+              <button class="btn no-print" type="button" onclick="copyShareLink('${p.id}')">リンクコピー</button>
+            </div>
+            <div class="problem-text math-block">${p.question}</div>
+
+            <details class="fold">
+              <summary>着眼点・ヒント</summary>
+              <div class="fold-body math-block">${p.hint}</div>
+            </details>
+            <details class="fold">
+              <summary>途中式・解説・答</summary>
+              <div class="fold-body math-block">
+                <div>${p.solution}</div>
+                <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); font-weight:700;">
+                  答：${p.answer}
+                </div>
+              </div>
+            </details>
+
+            <div class="status-row no-print">
+              <button class="status-btn s-todo ${st === 'todo' ? 'active' : ''}" type="button" onclick="setStatus('${p.id}', 'todo')">未着手</button>
+              <button class="status-btn s-review ${st === 'review' ? 'active' : ''}" type="button" onclick="setStatus('${p.id}', 'review')">要復習</button>
+              <button class="status-btn s-done ${st === 'done' ? 'active' : ''}" type="button" onclick="setStatus('${p.id}', 'done')">完了</button>
+            </div>
+            <textarea class="memo-box no-print" placeholder="この問題のメモ（自分なりの気づき・つまずきなど）" oninput="setMemo('${p.id}', this.value)">${escapeHtml(memo)}</textarea>
+          </article>
+        `;
+      }).join('');
+
+      renderMath(container);
+    }
+
+    function renderFormulas() {
+      const container = document.getElementById('formula-list');
+      const sub = elSubject.value;
+      const unit = elUnit.value;
+      const q = elSearch.value.trim().toLowerCase();
+
+      const list = FORMULAS.filter(f => {
+        if (sub !== 'ALL' && f.subject !== sub) return false;
+        if (unit !== 'ALL' && f.unit !== unit) return false;
+        if (q) {
+          const hay = [f.id, f.subject, f.unit, f.title, f.formula, f.note].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!list.length) {
+        container.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">条件に一致する公式が見つかりませんでした。</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(f => `
+        <article class="card">
+          <div class="meta-badges" style="margin-bottom:6px;">
+            <span class="pill sub">${f.subject}</span>
+            <span class="pill">${f.unit}</span>
+          </div>
+          <h3 style="margin:4px 0 8px; font-size:1rem;">${f.title}</h3>
+          <div class="math-block" style="background:#f8fafc; padding:8px; border-radius:8px; margin-bottom:8px;">${f.formula}</div>
+          <div class="math-block" style="font-size:0.88rem; color:#334155;">${f.note}</div>
+        </article>
+      `).join('');
+
+      renderMath(container);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    // =========================================================================
+    // 操作ハンドラ
+    // =========================================================================
+    window.setStatus = function(id, status) {
+      state.status[id] = status;
+      saveState();
+      renderProblems();
+    };
+
+    window.setMemo = function(id, val) {
+      state.memo[id] = val;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    };
+
+    window.copyShareLink = function(id) {
+      const url = `${location.origin}${location.pathname}#id=${encodeURIComponent(id)}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => showToast(`問題 ${id} のリンクをコピーしました`));
+      } else {
+        prompt('このURLをコピーしてください:', url);
+      }
+    };
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tab-problems').classList.toggle('active', tab === 'problems');
+      document.getElementById('tab-formulas').classList.toggle('active', tab === 'formulas');
+      document.getElementById('section-problems').classList.toggle('hidden', tab !== 'problems');
+      document.getElementById('section-formulas').classList.toggle('hidden', tab !== 'formulas');
+      document.querySelectorAll('.problem-only').forEach(el => el.classList.toggle('hidden', tab !== 'problems'));
+      populateUnits();
+      if (tab === 'problems') renderProblems();
+      else renderFormulas();
+    }
+
+    document.getElementById('tab-problems').addEventListener('click', () => switchTab('problems'));
+    document.getElementById('tab-formulas').addEventListener('click', () => switchTab('formulas'));
+
+    elSubject.addEventListener('change', () => {
+      currentPage = 1;
+      populateUnits();
+      currentTab === 'problems' ? renderProblems() : renderFormulas();
+    });
+    [elUnit, elLevel, elStatus].forEach(el => el.addEventListener('change', () => {
+      currentPage = 1;
+      currentTab === 'problems' ? renderProblems() : renderFormulas();
+    }));
+    elSearch.addEventListener('input', () => {
+      currentPage = 1;
+      currentTab === 'problems' ? renderProblems() : renderFormulas();
+    });
+
+    document.getElementById('btn-review-only').addEventListener('click', e => {
+      reviewOnly = !reviewOnly;
+      e.target.classList.toggle('active-toggle', reviewOnly);
+      currentPage = 1;
+      renderProblems();
+    });
+
+    document.getElementById('btn-proof-only').addEventListener('click', e => {
+      proofOnly = !proofOnly;
+      e.target.classList.toggle('active-toggle', proofOnly);
+      currentPage = 1;
+      renderProblems();
+    });
+
+    document.getElementById('btn-shuffle').addEventListener('click', () => {
+      shuffledOrder = PROBLEMS.map(p => p.id).sort(() => Math.random() - 0.5);
+      currentPage = 1;
+      renderProblems();
+      showToast('表示順をシャッフルしました');
+    });
+
+    document.getElementById('btn-open-all').addEventListener('click', () => {
+      document.querySelectorAll('#problem-list details.fold').forEach(d => d.open = true);
+    });
+    document.getElementById('btn-close-all').addEventListener('click', () => {
+      document.querySelectorAll('#problem-list details.fold').forEach(d => d.open = false);
+    });
+
+    document.getElementById('prev-page').addEventListener('click', () => {
+      if (currentPage > 1) { currentPage--; renderProblems(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    });
+    document.getElementById('next-page').addEventListener('click', () => {
+      currentPage++; renderProblems(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-print').addEventListener('click', () => {
+      document.querySelectorAll('#problem-list details.fold').forEach(d => d.open = true);
+      window.print();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (confirm('進捗とメモをすべてリセットしますか？')) {
+        state = structuredClone(defaultState);
+        saveState();
+        renderProblems();
+        showToast('進捗をリセットしました');
+      }
+    });
+
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `yareyaa-math-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('バックアップを保存しました');
+    });
+
+    document.getElementById('btn-import').addEventListener('click', () => {
+      document.getElementById('import-file').click();
+    });
+    document.getElementById('import-file').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { status: parsed.status || {}, memo: parsed.memo || {} };
+          saveState();
+          renderProblems();
+          showToast('バックアップを読み込みました');
+        } catch {
+          alert('JSONファイルの形式が正しくありません。');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    function handleHashJump() {
+      const m = location.hash.match(/#id=([^&]+)/);
+      if (!m) return;
+      const targetId = decodeURIComponent(m[1]);
+      const idx = PROBLEMS.findIndex(p => p.id === targetId);
+      if (idx === -1) return;
+      switchTab('problems');
+      currentPage = Math.floor(idx / PAGE_SIZE) + 1;
+      renderProblems();
+      setTimeout(() => {
+        const el = document.getElementById(`prob-${targetId}`);
+        if (el) {
+          el.classList.add('highlight');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => el.classList.remove('highlight'), 2500);
+        }
+      }, 150);
+    }
+
+    // 初期化
+    window.addEventListener('DOMContentLoaded', () => {
+      populateUnits();
+      updateProgressBar();
+      renderProblems();
+      handleHashJump();
+      // KaTeX の遅延ロード後に再描画
+      setTimeout(() => {
+        renderMath(document.body);
+      }, 400);
+    });
+    window.addEventListener('hashchange', handleHashJump);
+  </script>
+</body>
+</html>
